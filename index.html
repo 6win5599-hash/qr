@@ -1,523 +1,780 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
-    <title>6Gwin</title>
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    <link rel="shortcut icon" href="img/icon01.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>3D炫彩二维码工坊 - 可调Logo大小 | 圆角边框立体特效</title>
+    <!-- 引入 QRCode.js 核心库 -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs2-fix@0.0.1/qrcode.min.js"></script>
     <style>
         * {
-            margin: 0;
-            padding: 0;
             box-sizing: border-box;
+            user-select: none;
         }
-        
+
         body {
-            background: #07411a;
-            font-family: system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
-            color: #F7F3E0;
-            line-height: 1.4;
-        }
-        
-        .phone-page {
-            max-width: 500px;
-            margin: 0 auto;
-            background: #154b2b;
-            box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at 10% 30%, #e9eff7, #d9e0ec);
+            margin: 0;
             min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-        }
-        
-        .section-padding {
-            padding-left: 20px;
-            padding-right: 20px;
-        }
-        
-        .countdown-header {
-            background: #1E3E2D;
-            padding: 14px 20px;
-            border-bottom: 3px solid #F9A26C;
+            padding: 24px;
             display: flex;
+            justify-content: center;
             align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
         }
-        
-        .countdown-label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: 600;
-            background: #132F21;
-            padding: 6px 14px;
-            border-radius: 60px;
-            font-size: 14px;
-            letter-spacing: 0.5px;
-        }
-        
-        .timer-box {
-            background: #00000033;
-            backdrop-filter: blur(4px);
-            padding: 6px 16px;
-            border-radius: 48px;
-            font-family: 'Courier New', 'Fira Mono', monospace;
-            font-weight: 800;
-            font-size: 22px;
-            color: #FFE2B5;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-            letter-spacing: 1px;
-        }
-        
-        .deadline-note {
-            font-size: 12px;
-            background: #F9A26C;
-            color: #1E3E2D;
-            padding: 4px 12px;
-            border-radius: 30px;
-            font-weight: bold;
-        }
-        
-        .intro-section {
-            padding-top: 24px;
-            padding-bottom: 20px;
-            background: #2B5E3F;
-            border-bottom: 1px solid #467A58;
-        }
-        
-        .badge {
-            display: inline-block;
-            background: #F9A26C;
-            color: #1F3B2A;
-            font-size: 12px;
-            font-weight: 700;
-            padding: 4px 14px;
-            border-radius: 30px;
-            letter-spacing: 0.5px;
-            margin-bottom: 14px;
-        }
-        
-        .intro-title {
-            font-size: 28px;
-            font-weight: 700;
-            line-height: 1.2;
-            margin-bottom: 12px;
-            color: #FFF2DE;
-            letter-spacing: -0.3px;
-        }
-        
-        .intro-title span {
-            color: #F9A26C;
-        }
-        
-        .intro-desc {
-            font-size: 15px;
-            color: #E5D9C6;
-            line-height: 1.48;
-            margin-bottom: 18px;
-        }
-        
-        .highlight-text {
-            background: #1F4533;
-            padding: 12px 16px;
-            border-radius: 20px;
-            font-size: 14px;
-            color: #FFE0B5;
-            font-weight: 500;
-            border-left: 3px solid #F9A26C;
-        }
-        
-        .carousel-section {
-            margin: 0 0 20px 0;
-            background: #2B5E3F;
-        }
-        
-        .swiper {
+
+        /* 主卡片 */
+        .dashboard {
+            max-width: 920px;
             width: 100%;
-            height: auto;
-        }
-        
-        .swiper-slide {
-            text-align: center;
-            background: #3A6A4A;
-            padding: 5px;
-        }
-        
-        .slide-img {
-            width: 100%;
-            height: 240px;
-            object-fit: cover;
-            display: block;
-            background: #2C553B;
-        }
-        
-        .slide-caption {
-            padding: 12px 16px;
-            background: rgba(0, 0, 0, 0.65);
-            color: #F9EEDB;
-            width: 100%;
-            font-size: 14px;
-            font-weight: 500;
-            text-align: center;
-            backdrop-filter: blur(4px);
-        }
-        
-        .swiper-pagination-bullet {
-            background: #D9B48B;
-            opacity: 0.8;
-        }
-        
-        .swiper-pagination-bullet-active {
-            background: #F9A26C;
-        }
-        
-        .feature-image-section {
-            padding: 10px 0 20px 0;
-            background: #2B5E3F;
-        }
-        
-        .image-card {
-            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(2px);
+            border-radius: 56px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.6);
             overflow: hidden;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
-            margin-top: 10px;
+            transition: all 0.2s;
         }
-        
-        .image-card img {
-            width: 100%;
-            height: 280px;
-            object-fit: cover;
-            display: block;
-        }
-        
-        .img-credit {
-            font-size: 11px;
-            color: #CBBF9A;
-            text-align: right;
-            margin-top: 8px;
-            padding-right: 6px;
-        }
-        
-        .small-intro-section {
-            padding-top: 12px;
-            padding-bottom: 32px;
-            border-top: 1px solid #467A58;
-            margin-top: 8px;
-        }
-        
-        .section-subtitle {
-            font-size: 20px;
-            font-weight: 600;
-            margin-bottom: 8px;
-            color: #FFEFD3;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .section-subtitle:before {
-            content: "📱";
-            font-size: 22px;
-        }
-        
-        .small-desc {
-            font-size: 14px;
-            color: #E0D3BB;
-            line-height: 1.45;
-            margin-bottom: 20px;
-        }
-        
-        .media-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            margin-top: 10px;
-            margin-bottom: 10px;
-        }
-        
-        .channel-btn {
-            flex: 1 1 calc(33% - 10px);
-            min-width: 110px;
-            background: #3F6B52;
-            border: 1px solid #6A9C7A;
-            padding: 8px;
-            border-radius: 40px;
-            font-weight: 600;
-            font-size: 14px;
-            color: #FFFFFF;
+
+        .hero {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            padding: 28px 32px;
+            color: white;
             text-align: center;
-            text-decoration: none;
-            transition: all 0.2s ease;
-            display: inline-flex;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 1.9rem;
+            letter-spacing: -0.3px;
+            display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            cursor: pointer;
-            backdrop-filter: blur(2px);
+            gap: 10px;
         }
-        
-        .channel-btn i {
-            font-style: normal;
-            font-weight: 500;
-            font-size: 18px;
+
+        .hero p {
+            margin: 8px 0 0;
+            opacity: 0.8;
+            font-size: 0.85rem;
         }
-        
-        .channel-btn.telegram:hover {
-            background: #0088cc;
-            border-color: #33aae1;
+
+        .two-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 28px 30px 30px;
         }
-        
-        .channel-btn.whatsapp:hover {
-            background: #25D366;
-            border-color: #5FE08C;
-            color: #1E3E2D;
+
+        /* 控制面板 */
+        .controls-panel {
+            flex: 1.2;
+            min-width: 260px;
+            background: #ffffffcc;
+            border-radius: 32px;
+            padding: 18px 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
         }
-        
-        .channel-btn.facebook:hover {
-            background: #1877F2;
-            border-color: #4c8aff;
-        }
-        
-        .channel-btn.x:hover {
-            background: #000000;
-            border-color: #333333;
-        }
-        
-        .channel-btn.instagram:hover {
-            background: #d62976;
-            border-color: #f56040;
-            background: linear-gradient(135deg, #f09433, #d62976, #962fbf);
-            border: none;
-        }
-        
-        .btn-outline-light {
-            background: #2B5E3F;
-            border: 1px solid #6A9C7A;
-            color: #F9E7D0;
+
+        .qr-preview-panel {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #ffffffcc;
             border-radius: 40px;
-            padding: 12px;
-            font-weight: 500;
-            text-align: center;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .control-group {
+            margin-bottom: 22px;
+        }
+
+        .control-group label {
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #0f172a;
+            display: block;
+            margin-bottom: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        .control-group input, .control-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 28px;
+            border: 1.5px solid #e2e8f0;
+            background: white;
+            font-size: 0.85rem;
+            outline: none;
             transition: 0.2s;
+        }
+
+        .control-group input:focus, .control-group select:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+        }
+
+        .color-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .color-item {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .color-item span {
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        input[type="color"] {
+            width: 44px;
+            height: 38px;
+            border-radius: 20px;
+            border: 1px solid #cbd5e1;
             cursor: pointer;
+            padding: 2px;
         }
-        
-        .btn-outline-light:active {
-            background: #3D7957;
-        }
-        
-        .footer-note {
-            font-size: 10px;
-            text-align: center;
-            padding: 18px 20px 28px;
-            color: #B4CFA5;
-            border-top: 1px solid #467A58;
+
+        /* 图片上传区 */
+        .file-zone {
+            background: #f8fafc;
+            border-radius: 28px;
+            padding: 12px;
             margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
         }
-        
-        .sociai img {
-            width: 32px;
-            height: auto;
+
+        .btn-small {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
         }
-        
-        @media (max-width: 480px) {
-            .channel-btn {
-                font-size: 12px;
-                padding: 10px 6px;
-                min-width: 90px;
-            }
-            .timer-box {
-                font-size: 18px;
-                padding: 4px 10px;
-            }
-            .slide-img {
-                height: 200px;
-            }
-            .image-card img {
-                height: 200px;
-            }
+
+        .btn-small:hover {
+            background: #eef2ff;
         }
-        
-        .channel-btn:active {
-            transform: scale(0.97);
+
+        #logoPreview {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            padding: 4px;
+        }
+
+        /* Logo大小滑块样式 */
+        .slider-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        input[type="range"] {
+            flex: 1;
+            height: 5px;
+            -webkit-appearance: none;
+            background: #cbd5e1;
+            border-radius: 5px;
+            outline: none;
+        }
+        input[type="range"]:focus {
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+        }
+        .size-value {
+            min-width: 45px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #1e293b;
+        }
+
+        /* 二维码展示区 */
+        .qr-stage {
+            background: #fefefe;
+            border-radius: 48px;
+            padding: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        #qrcodeWrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .button-bar {
+            display: flex;
+            gap: 14px;
+            margin-top: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            background: #1e293b;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary {
+            background: #2563eb;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: scale(1.02);
+        }
+
+        .footer-note {
+            font-size: 0.65rem;
+            text-align: center;
+            padding: 16px 20px 20px;
+            color: #475569;
+            border-top: 1px solid #e2e8f0;
+            background: #f9fbfe;
+        }
+
+        .error-msg {
+            color: #dc2626;
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        hr {
+            margin: 12px 0;
+            border-color: #eef2ff;
+        }
+        .badge-icon {
+            font-size: 0.7rem;
+            background: #eef2ff;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-left: 6px;
         }
     </style>
 </head>
-
 <body>
-    <div class="phone-page">
 
-        <div class="countdown-header">
-            <div class="countdown-label">
-                <span>⏳</span> O cronômetro começa: Bônus incríveis!
+<div class="dashboard">
+    <div class="hero">
+        <h1>✨ 3D·圆角·边框二维码</h1>
+        <p>自由调节Logo大小 | 跳转颜色 | 边框粗细/色彩 | 立体阴影</p>
+    </div>
+    <div class="two-columns">
+        <!-- 左侧控制区 -->
+        <div class="controls-panel">
+            <div class="control-group">
+                <label>🔗 跳转链接</label>
+                <input type="url" id="urlInput" placeholder="https://" value="https://qrcode.demo">
             </div>
-            <div class="timer-box" id="countdownTimer">
-                03dia 00:00:00
+            <div class="control-group">
+                <label>📏 二维码尺寸 (宽高)</label>
+                <select id="sizeSelect">
+                    <option value="220">小号 220px</option>
+                    <option value="280" selected>标准 280px</option>
+                    <option value="360">大号 360px</option>
+                    <option value="440">超清 440px</option>
+                </select>
             </div>
-            <div class="deadline-note">
-                🚨 Comece nesse horário.
-            </div>
-        </div>
-
-        <div class="intro-section section-padding">
-            <div class="badge">6Gwin Desejamos que você se torne rico.
-
-            </div>
-            <div class="intro-title">
-                6Gwin <span>BEM-VINDO AO</span>
-            </div>
-            <div class="highlight-text">
-                🎉 PRÊMIOS GENEROSOS, RECEBENDO SEM PARAR. O GRANDE PRÊMIO DO JOGO “CORRA E RESGATE” ESTÁ ESPERANDO POR VOCÊ NO 6Gwin.
-            </div>
-        </div>
-
-        <div class="carousel-section">
-            <div class="swiper mySwiper">
-                <div class="swiper-wrapper">
-                    <div class="swiper-slide">
-                        <img class="slide-img" src="img/yh001.png" alt="Evento de convite" style="background:#526F42;">
-                        <div class="slide-caption">💰 Evento de convite</div>
-                    </div>
-                    <div class="swiper-slide">
-                        <img class="slide-img" src="img/yh002.png" alt=" Comissão " style="background:#567845; ">
-                        <div class="slide-caption ">✍️Comissão</div>
-                    </div>
-                    <div class="swiper-slide ">
-                        <img class="slide-img " src="img/yh003.png" alt="Evento VIP" style="background:#3B5E2F; ">
-                        <div class="slide-caption ">👑 Evento VIP</div>
-                    </div>
-                    <div class="swiper-slide ">
-                        <img class="slide-img " src="img/yh01.png" alt="Bônus de tarefa" typography " style="background:#5C7D48; ">
-                        <div class="slide-caption ">📐 Bônus de tarefa</div>
-                    </div>
+            <div class="control-group">
+                <label>🎨 核心颜色 (跳转色)</label>
+                <div class="color-row">
+                    <div class="color-item"><span>前景色</span><input type="color" id="foreColor" value="#1E2A3E"></div>
+                    <div class="color-item"><span>背景色</span><input type="color" id="backColor" value="#FFFFFF"></div>
                 </div>
-                <div class="swiper-pagination "></div>
+            </div>
+            <div class="control-group">
+                <label>🖼️ 中间图片 (Logo)</label>
+                <div class="file-zone">
+                    <input type="file" id="logoUpload" accept="image/png,image/jpeg,image/webp" style="display:none">
+                    <button type="button" id="uploadBtn" class="btn-small">📁 选择图片</button>
+                    <img id="logoPreview" style="display:none">
+                    <button type="button" id="removeLogoBtn" class="btn-small">🗑️ 移除</button>
+                </div>
+                <!-- Logo大小独立控制 -->
+                <div style="margin-top: 12px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <label style="font-size:0.75rem; margin-bottom:0;">🎚️ Logo大小比例</label>
+                        <span id="logoSizePercent" class="badge-icon" style="background:#e2e8f0;">22%</span>
+                    </div>
+                    <div class="slider-row">
+                        <span style="font-size:11px;">小</span>
+                        <input type="range" id="logoSizer" min="12" max="38" step="1" value="22">
+                        <span style="font-size:11px;">大</span>
+                    </div>
+                    <div style="font-size:11px; color:#4b5563; margin-top:4px;">✨ 单独调整Logo相对于二维码的大小</div>
+                </div>
+            </div>
+            <hr>
+            <div class="control-group">
+                <label>🔲 二维码圆角程度</label>
+                <select id="borderRadiusSelect">
+                    <option value="0">直角 (0px)</option>
+                    <option value="12" selected>微圆角 (12px)</option>
+                    <option value="24">大圆角 (24px)</option>
+                    <option value="40">超圆角 (40px)</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label>📐 外边框粗细 (像素)</label>
+                <input type="range" id="borderWidth" min="0" max="12" step="1" value="3">
+                <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+                    <span style="font-size:12px">0 (无边框)</span><span id="borderWidthVal" style="font-weight:bold">3px</span><span>12px</span>
+                </div>
+            </div>
+            <div class="control-group">
+                <label>🎨 边框颜色</label>
+                <input type="color" id="borderColor" value="#3B82F6">
+            </div>
+            <div class="control-group">
+                <label>✨ 3D 立体效果</label>
+                <select id="depth3dSelect">
+                    <option value="0">无立体</option>
+                    <option value="1" selected>柔和浮雕</option>
+                    <option value="2">强烈3D阴影</option>
+                    <option value="3">霓虹发光</option>
+                </select>
+                <div style="font-size:11px; margin-top:5px; color:#4b5563;">增加阴影/浮动感，不改变扫描性</div>
             </div>
         </div>
 
-
-        <div class="feature-image-section section-padding ">
-            <span class="jogowin ">🔥DESFRUTE DE ELEVADAS PORCENTAGENS DE VITÓRIA💵</span>
-            
-            <div class="image-card ">
-                <img src="img/game1.png " alt="Para você aproveitar diferentes jogos e ganhar prêmios enormes. " style="background:#617F4A; ">
+        <!-- 右侧预览区 -->
+        <div class="qr-preview-panel">
+            <div class="qr-stage" id="qrStage">
+                <div id="qrcodeWrapper"></div>
             </div>
-            <div class="img-credit ">🌴Grandes prémios esperam por si!</div>
-            <div style="margin-top: 12px; font-size: 13px; color: #E1D5B9; letter-spacing: 0.3px; ">
-                🧡 A 6Gwin traz grandes prêmios para você!
+            <div class="button-bar">
+                <button class="btn btn-primary" id="generateBtn">✨ 生成特效二维码</button>
+                <button class="btn" id="downloadBtn">💾 下载 PNG</button>
             </div>
-        </div>
-
-        <div class="small-intro-section section-padding ">
-            <div class="section-subtitle ">SIGA OS CANAIS OFICIAIS DA 6Gwin NAS REDES SOCIAIS.</div>
-            <div class="small-desc ">
-               JUNTE-SE AGORA AOS CANAIS OFICIAIS E RECEBA RECOMPENSAS GENEROSAS DIÁRIAS, SEMANAIS E MENSAIS, ALÉM DE BRINDES GRATUITOS E MUITAS OUTRAS SURPRESAS ESPECIAIS! CLIQUE NOS CANAIS OFICIAIS ABAIXO E INTERAJA CONOSCO PELO Telegram, WhatsApp, Facebook, E  Instagram PARA APROVEITAR UMA EXPERIÊNCIA VIBRANTE COM CLIMA TROPICAL!
+            <div id="errorMsg" class="error-msg"></div>
+            <div class="footer-note" style="margin-top:12px; padding:8px;">
+                💡 圆角+边框+3D实时 | Logo大小独立滑动 | 颜色跳转即改即显
             </div>
-
-
-            <div class="media-buttons ">
-
-                <a class="channel-btn telegram " href="https://t.me/brazil_design_hub " target="_blank " rel="noopener noreferrer ">
-                    <i class="sociai "><img src="img/tg.png " alt=" "></i> Telegram
-                </a>
-
-                <a class="channel-btn whatsapp " href="https://wa.me/5511999999999?text=Olá!%20Quero%20saber%20mais%20sobre%20design%20brasileiro " target="_blank " rel="noopener noreferrer ">
-                    <i class="sociai "><img src="img/wa.png " alt=" "></i> WhatsApp
-                </a> <br>
-
-                <a class="channel-btn facebook " href="https://www.facebook.com/profile.php?id=61589450974452 " target="_blank " rel="noopener noreferrer ">
-                    <i class="sociai "><img src="img/fb.png " alt=" "></i> Facebook
-                </a>
-
-                <a class="channel-btn instagram " href="https://www.instagram.com/brazil.design.lab " target="_blank " rel="noopener noreferrer ">
-                    <i class="sociai "><img src="img/it.png " alt=" "></i> Instagram
-                </a>
-            </div>
-        </div>
-
-        <div class="footer-note ">
-            6Gwin Tropical Faz de Você uma Família Rica
         </div>
     </div>
+</div>
 
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js "></script>
-    <script>
-        let targetTime = new Date().getTime() + (3 * 24 * 60 * 60 * 1000);
-        const timerElement = document.getElementById('countdownTimer');
-        const extraRemainSpan = document.getElementById('extraRemain');
-        let countdownInterval = null;
+<script>
+    // DOM 元素
+    const urlInput = document.getElementById('urlInput');
+    const sizeSelect = document.getElementById('sizeSelect');
+    const foreColorPicker = document.getElementById('foreColor');
+    const backColorPicker = document.getElementById('backColor');
+    const logoUpload = document.getElementById('logoUpload');
+    const uploadBtn = document.getElementById('uploadBtn');
+    const removeLogoBtn = document.getElementById('removeLogoBtn');
+    const logoPreview = document.getElementById('logoPreview');
+    const qrcodeWrapper = document.getElementById('qrcodeWrapper');
+    const generateBtn = document.getElementById('generateBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const errorMsgDiv = document.getElementById('errorMsg');
+    const borderRadiusSelect = document.getElementById('borderRadiusSelect');
+    const borderWidthSlider = document.getElementById('borderWidth');
+    const borderWidthVal = document.getElementById('borderWidthVal');
+    const borderColorPicker = document.getElementById('borderColor');
+    const depth3dSelect = document.getElementById('depth3dSelect');
+    const logoSizer = document.getElementById('logoSizer');
+    const logoSizePercent = document.getElementById('logoSizePercent');
 
-        function formatTwoDigits(num) {
-            return num < 10 ? '0' + num : '' + num;
+    // 状态变量
+    let currentLogoDataUrl = null;      // logo的base64
+    let currentFinalCanvas = null;       // 存储最新的合成画布（含所有特效）
+    let currentCleanCanvas = null;       // 存储原始二维码canvas(无logo，但带颜色)
+    let currentLogoSizeRatio = 0.22;     // 默认22% (0.22)
+
+    // 初始化logo滑动条显示
+    function updateLogoSizeLabel() {
+        const val = parseInt(logoSizer.value, 10);
+        logoSizePercent.innerText = val + '%';
+        currentLogoSizeRatio = val / 100;
+    }
+    logoSizer.addEventListener('input', () => {
+        updateLogoSizeLabel();
+        // 如果当前有logo并且有基础canvas，重新合成logo并刷新特效
+        if (currentLogoDataUrl && currentCleanCanvas) {
+            regenerateWithCurrentLogo();
+        } else if (currentLogoDataUrl) {
+            // 完整再生
+            fullRegenerate();
+        } else if (!currentLogoDataUrl) {
+            // 无logo时无需变化，但是用户滑动不影响预览，不过为了平滑不做额外动作
         }
+    });
 
-        function updateCountdown() {
-            const now = new Date().getTime();
-            const distance = targetTime - now;
-            if (distance <= 0) {
-                if (timerElement) timerElement.innerHTML = `00天 00:00:00`;
-                if (extraRemainSpan) extraRemainSpan.innerText = '0';
-                if (countdownInterval) {
-                    clearInterval(countdownInterval);
-                    countdownInterval = null;
-                }
-                return;
-            }
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (24 * 60 * 60 * 1000)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (60 * 60 * 1000)) / (1000 * 60));
-            const seconds = Math.floor((distance % (60 * 1000)) / 1000);
+    // 工具函数
+    function showError(msg) {
+        errorMsgDiv.innerText = msg;
+        setTimeout(() => { if(errorMsgDiv.innerText === msg) errorMsgDiv.innerText = ''; }, 2800);
+    }
+    function clearError() { errorMsgDiv.innerText = ''; }
 
-            if (timerElement) {
-                timerElement.innerHTML = `${formatTwoDigits(days)}dia ${formatTwoDigits(hours)}:${formatTwoDigits(minutes)}:${formatTwoDigits(seconds)}`;
+    // 边框实时显示值
+    borderWidthSlider.addEventListener('input', () => {
+        borderWidthVal.innerText = borderWidthSlider.value + 'px';
+        if(currentCleanCanvas) applyAllVisualEffectsToQR();
+        else fullRegenerate();
+    });
+    
+    // 特效控件变更后刷新视觉
+    function autoRefreshWithEffects() {
+        if (currentCleanCanvas) {
+            applyAllVisualEffectsToQR();
+        } else {
+            fullRegenerate();
+        }
+    }
+    borderRadiusSelect.addEventListener('change', () => autoRefreshWithEffects());
+    borderColorPicker.addEventListener('input', () => autoRefreshWithEffects());
+    depth3dSelect.addEventListener('change', () => autoRefreshWithEffects());
+
+    // 核心：生成干净的二维码canvas（无logo, 无边框圆角等附加装饰）
+    function generateRawQrCanvas(url, size, foreColor, backColor) {
+        return new Promise((resolve, reject) => {
+            const tempDiv = document.createElement('div');
+            tempDiv.style.width = `${size}px`;
+            tempDiv.style.height = `${size}px`;
+            tempDiv.style.position = 'absolute';
+            tempDiv.style.top = '-9999px';
+            document.body.appendChild(tempDiv);
+            try {
+                const qr = new QRCode(tempDiv, {
+                    text: url,
+                    width: size,
+                    height: size,
+                    colorDark: foreColor,
+                    colorLight: backColor,
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+                setTimeout(() => {
+                    let canvas = tempDiv.querySelector('canvas');
+                    if (!canvas) {
+                        document.body.removeChild(tempDiv);
+                        reject(new Error('无法生成canvas'));
+                        return;
+                    }
+                    const clonedCanvas = document.createElement('canvas');
+                    clonedCanvas.width = size;
+                    clonedCanvas.height = size;
+                    const ctx = clonedCanvas.getContext('2d');
+                    ctx.drawImage(canvas, 0, 0);
+                    document.body.removeChild(tempDiv);
+                    resolve(clonedCanvas);
+                }, 60);
+            } catch(err) {
+                document.body.removeChild(tempDiv);
+                reject(err);
             }
-            if (extraRemainSpan) {
-                extraRemainSpan.innerText = days;
+        });
+    }
+
+    // 合成Logo (支持动态大小 ratio)
+    async function drawLogoOnCanvas(baseCanvas, logoDataUrl, logoRatio) {
+        return new Promise((resolve, reject) => {
+            const size = baseCanvas.width;
+            const maxLogoSize = size * logoRatio;
+            const img = new Image();
+            img.onload = () => {
+                let drawW = img.width, drawH = img.height;
+                if (drawW > maxLogoSize) { drawW = maxLogoSize; drawH = (img.height * maxLogoSize) / img.width; }
+                if (drawH > maxLogoSize) { drawH = maxLogoSize; drawW = (img.width * maxLogoSize) / img.height; }
+                const x = (size - drawW) / 2;
+                const y = (size - drawH) / 2;
+                const resultCanvas = document.createElement('canvas');
+                resultCanvas.width = size;
+                resultCanvas.height = size;
+                const ctx = resultCanvas.getContext('2d');
+                ctx.drawImage(baseCanvas, 0, 0);
+                // 增加半透明白色圆底提升Logo可读性，但不影响扫描 (针对深色二维码)
+                ctx.save();
+                ctx.shadowBlur = 0;
+                ctx.beginPath();
+                ctx.arc(x + drawW/2, y + drawH/2, drawW/2 + 5, 0, 2 * Math.PI);
+                ctx.fillStyle = "#FFFFFF";
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(x + drawW/2, y + drawH/2, drawW/2 + 2, 0, 2 * Math.PI);
+                ctx.fillStyle = "#F8FAFE";
+                ctx.fill();
+                ctx.drawImage(img, x, y, drawW, drawH);
+                // 可选小边框
+                ctx.beginPath();
+                ctx.arc(x + drawW/2, y + drawH/2, drawW/2 + 3, 0, 2 * Math.PI);
+                ctx.strokeStyle = "#CBD5E1";
+                ctx.lineWidth = 1.2;
+                ctx.stroke();
+                ctx.restore();
+                resolve(resultCanvas);
+            };
+            img.onerror = () => reject(new Error('Logo加载失败'));
+            img.src = logoDataUrl;
+        });
+    }
+
+    // 应用圆角、边框、3D效果到最终Canvas
+    function applyBorderRadiusAnd3D(inputCanvas, borderRadius, borderWidth, borderColor, depthType) {
+        const w = inputCanvas.width;
+        const h = inputCanvas.height;
+        const extra = borderWidth;
+        const newWidth = w + extra * 2;
+        const newHeight = h + extra * 2;
+        const outputCanvas = document.createElement('canvas');
+        outputCanvas.width = newWidth;
+        outputCanvas.height = newHeight;
+        const ctx = outputCanvas.getContext('2d');
+        ctx.clearRect(0, 0, newWidth, newHeight);
+        
+        // 1. 绘制圆角边框背景
+        if (borderWidth > 0) {
+            ctx.save();
+            const borderRadiusPx = parseInt(borderRadius, 10);
+            ctx.beginPath();
+            ctx.moveTo(borderRadiusPx, 0);
+            ctx.lineTo(newWidth - borderRadiusPx, 0);
+            ctx.quadraticCurveTo(newWidth, 0, newWidth, borderRadiusPx);
+            ctx.lineTo(newWidth, newHeight - borderRadiusPx);
+            ctx.quadraticCurveTo(newWidth, newHeight, newWidth - borderRadiusPx, newHeight);
+            ctx.lineTo(borderRadiusPx, newHeight);
+            ctx.quadraticCurveTo(0, newHeight, 0, newHeight - borderRadiusPx);
+            ctx.lineTo(0, borderRadiusPx);
+            ctx.quadraticCurveTo(0, 0, borderRadiusPx, 0);
+            ctx.closePath();
+            ctx.fillStyle = borderColor;
+            ctx.fill();
+            ctx.restore();
+        }
+        
+        // 2. 绘制二维码核心内容 (带圆角裁剪)
+        ctx.save();
+        const clipRadius = parseInt(borderRadius, 10);
+        ctx.beginPath();
+        ctx.moveTo(clipRadius + extra, extra);
+        ctx.lineTo(newWidth - clipRadius - extra, extra);
+        ctx.quadraticCurveTo(newWidth - extra, extra, newWidth - extra, clipRadius + extra);
+        ctx.lineTo(newWidth - extra, newHeight - clipRadius - extra);
+        ctx.quadraticCurveTo(newWidth - extra, newHeight - extra, newWidth - clipRadius - extra, newHeight - extra);
+        ctx.lineTo(clipRadius + extra, newHeight - extra);
+        ctx.quadraticCurveTo(extra, newHeight - extra, extra, newHeight - clipRadius - extra);
+        ctx.lineTo(extra, clipRadius + extra);
+        ctx.quadraticCurveTo(extra, extra, clipRadius + extra, extra);
+        ctx.closePath();
+        ctx.clip();
+        ctx.drawImage(inputCanvas, extra, extra, w, h);
+        ctx.restore();
+        
+        // 3. 3D效果层 (最终阴影绘制)
+        const finalCanvas = document.createElement('canvas');
+        finalCanvas.width = newWidth;
+        finalCanvas.height = newHeight;
+        const finalCtx = finalCanvas.getContext('2d');
+        
+        if (depthType === '0') {
+            finalCtx.drawImage(outputCanvas, 0, 0);
+        } else if (depthType === '1') {  // 柔和
+            finalCtx.shadowColor = "rgba(0,0,0,0.3)";
+            finalCtx.shadowBlur = 12;
+            finalCtx.shadowOffsetX = 4;
+            finalCtx.shadowOffsetY = 6;
+            finalCtx.drawImage(outputCanvas, 0, 0);
+            finalCtx.shadowColor = "transparent";
+        } else if (depthType === '2') {  // 强烈3D
+            finalCtx.shadowColor = "rgba(0,0,0,0.5)";
+            finalCtx.shadowBlur = 20;
+            finalCtx.shadowOffsetX = 8;
+            finalCtx.shadowOffsetY = 10;
+            finalCtx.drawImage(outputCanvas, 0, 0);
+            finalCtx.shadowColor = "transparent";
+        } else if (depthType === '3') {  // 霓虹发光
+            finalCtx.shadowColor = borderColor || "#3b82f6";
+            finalCtx.shadowBlur = 22;
+            finalCtx.shadowOffsetX = 0;
+            finalCtx.shadowOffsetY = 0;
+            finalCtx.drawImage(outputCanvas, 0, 0);
+            finalCtx.shadowColor = "transparent";
+            finalCtx.drawImage(outputCanvas, 0, 0);
+        }
+        return finalCanvas;
+    }
+
+    // 重新生成带当前Logo的二维码（基于现有cleanCanvas和当前logo大小）
+    async function regenerateWithCurrentLogo() {
+        if (!currentCleanCanvas) return;
+        if (!currentLogoDataUrl) {
+            // 无logo, 直接基于当前cleanCanvas刷新特效
+            applyAllVisualEffectsToQR();
+            return;
+        }
+        try {
+            // 合成新logo (使用最新logo比例)
+            const newCanvasWithLogo = await drawLogoOnCanvas(currentCleanCanvas, currentLogoDataUrl, currentLogoSizeRatio);
+            // 更新临时clean版本带logo的? 因为特效要基于带logo的版本，但注意边框圆角应用
+            // 我们直接将带logo的画布作为当前待特效的基底
+            const tempBase = newCanvasWithLogo;
+            // 应用特效
+            const borderRadius = borderRadiusSelect.value;
+            const borderWidth = parseInt(borderWidthSlider.value, 10);
+            const borderColor = borderColorPicker.value;
+            const depthType = depth3dSelect.value;
+            const styledCanvas = applyBorderRadiusAnd3D(tempBase, borderRadius, borderWidth, borderColor, depthType);
+            currentFinalCanvas = styledCanvas;
+            qrcodeWrapper.innerHTML = '';
+            qrcodeWrapper.appendChild(styledCanvas);
+        } catch (err) {
+            showError('Logo大小调整失败: ' + err.message);
+        }
+    }
+    
+    // 完整生成流程 (链接/尺寸/颜色变化时重置)
+    async function fullRegenerate() {
+        clearError();
+        let url = urlInput.value.trim();
+        if (!url) { showError('请输入链接'); return; }
+        if (!url.startsWith('http')) url = 'https://' + url;
+        urlInput.value = url;
+        
+        const size = parseInt(sizeSelect.value, 10);
+        const foreColor = foreColorPicker.value;
+        const backColor = backColorPicker.value;
+        const borderRadius = borderRadiusSelect.value;
+        const borderWidth = parseInt(borderWidthSlider.value, 10);
+        const borderColor = borderColorPicker.value;
+        const depthType = depth3dSelect.value;
+        
+        qrcodeWrapper.innerHTML = `<div style="width:${size+40}px; text-align:center;">⏳ 生成炫酷特效中...</div>`;
+        
+        try {
+            // 1. 原始二维码（无logo）
+            let qrCanvas = await generateRawQrCanvas(url, size, foreColor, backColor);
+            currentCleanCanvas = qrCanvas;
+            // 2. 如果有Logo则使用当前比例合成
+            if (currentLogoDataUrl) {
+                qrCanvas = await drawLogoOnCanvas(qrCanvas, currentLogoDataUrl, currentLogoSizeRatio);
+            }
+            // 3. 应用边框圆角3D
+            const styledCanvas = applyBorderRadiusAnd3D(qrCanvas, borderRadius, borderWidth, borderColor, depthType);
+            currentFinalCanvas = styledCanvas;
+            qrcodeWrapper.innerHTML = '';
+            qrcodeWrapper.appendChild(styledCanvas);
+        } catch (err) {
+            console.error(err);
+            showError('生成失败: ' + (err.message || '参数异常'));
+            qrcodeWrapper.innerHTML = '<div style="color:red;">生成失败，检查链接或颜色</div>';
+            currentFinalCanvas = null;
+        }
+    }
+    
+    // 仅重新应用特效（保留当前基底内容，不会重新合成二维码内容）
+    async function applyAllVisualEffectsToQR() {
+        if (!currentCleanCanvas) {
+            await fullRegenerate();
+            return;
+        }
+        // 获取当前应该显示的画面（带或者不带logo）
+        let baseForEffect = currentCleanCanvas;
+        if (currentLogoDataUrl) {
+            try {
+                baseForEffect = await drawLogoOnCanvas(currentCleanCanvas, currentLogoDataUrl, currentLogoSizeRatio);
+            } catch(e) {
+                showError('特效刷新logo失败');
+                baseForEffect = currentCleanCanvas;
             }
         }
-
-        updateCountdown();
-        countdownInterval = setInterval(updateCountdown, 1000);
-        window.addEventListener('load', function() {
-            if (!countdownInterval) {
-                countdownInterval = setInterval(updateCountdown, 1000);
-            }
-            updateCountdown();
-        });
-
-        // 初始化轮播图
-        const swiper = new Swiper('.mySwiper', {
-            loop: true,
-            autoplay: {
-                delay: 3800,
-                disableOnInteraction: false
-            },
-            pagination: {
-                el: '.swiper-pagination',
-                clickable: true
-            },
-            effect: 'slide',
-            speed: 500,
-            grabCursor: true,
-            spaceBetween: 0,
-        });
-
-
-
-        const socialLinks = document.querySelectorAll('.channel-btn');
-        socialLinks.forEach(link => {
-            link.addEventListener('click', (e) => {
-
-                console.log(`Redirecionando para... ${link.innerText} 官方频道: ${link.href}`);
-            });
-        });
-
-        console.log('✅ Página atualizada: os canais incluem Telegram, WhatsApp, Facebook e Instagram, com links de redirecionamento. A contagem regressiva está funcionando normalmente.');
-    </script>
+        const borderRadius = borderRadiusSelect.value;
+        const borderWidth = parseInt(borderWidthSlider.value, 10);
+        const borderColor = borderColorPicker.value;
+        const depthType = depth3dSelect.value;
+        const styledCanvas = applyBorderRadiusAnd3D(baseForEffect, borderRadius, borderWidth, borderColor, depthType);
+        currentFinalCanvas = styledCanvas;
+        qrcodeWrapper.innerHTML = '';
+        qrcodeWrapper.appendChild(styledCanvas);
+    }
+    
+    // 监听核心参数变化触发完整重新生成（尺寸、颜色、链接）
+    foreColorPicker.addEventListener('input', () => fullRegenerate());
+    backColorPicker.addEventListener('input', () => fullRegenerate());
+    sizeSelect.addEventListener('change', () => fullRegenerate());
+    urlInput.addEventListener('change', () => fullRegenerate());
+    generateBtn.addEventListener('click', () => fullRegenerate());
+    
+    // Logo上传处理
+    uploadBtn.addEventListener('click', () => logoUpload.click());
+    logoUpload.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            if (!file.type.match('image.*')) { showError('请选择图片'); return; }
+            if (file.size > 2.5 * 1024 * 1024) { showError('图片<2.5MB'); return; }
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                currentLogoDataUrl = ev.target.result;
+                logoPreview.src = currentLogoDataUrl;
+                logoPreview.style.display = 'inline-block';
+                fullRegenerate();
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+    removeLogoBtn.addEventListener('click', () => {
+        currentLogoDataUrl = null;
+        logoPreview.style.display = 'none';
+        logoPreview.src = '';
+        logoUpload.value = '';
+        fullRegenerate();
+    });
+    downloadBtn.addEventListener('click', () => {
+        if (!currentFinalCanvas) { showError('没有可下载的二维码'); return; }
+        const link = document.createElement('a');
+        link.download = `3d_qrcode_${Date.now()}.png`;
+        link.href = currentFinalCanvas.toDataURL('image/png');
+        link.click();
+    });
+    
+    // 初始化
+    window.addEventListener('load', () => {
+        borderWidthVal.innerText = borderWidthSlider.value + 'px';
+        updateLogoSizeLabel();
+        fullRegenerate();
+    });
+</script>
 </body>
-
 </html>
