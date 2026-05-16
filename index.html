@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>6Gwin</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="shortcut icon" href="img/icon01.ico">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #07411a;
+            font-family: system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            color: #F7F3E0;
+            line-height: 1.4;
+        }
+        
+        .phone-page {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #154b2b;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .section-padding {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+        
+        .countdown-header {
+            background: #1E3E2D;
+            padding: 14px 20px;
+            border-bottom: 3px solid #F9A26C;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .countdown-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            background: #132F21;
+            padding: 6px 14px;
+            border-radius: 60px;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+        
+        .timer-box {
+            background: #00000033;
+            backdrop-filter: blur(4px);
+            padding: 6px 16px;
+            border-radius: 48px;
+            font-family: 'Courier New', 'Fira Mono', monospace;
+            font-weight: 800;
+            font-size: 22px;
+            color: #FFE2B5;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+            letter-spacing: 1px;
+        }
+        
+        .deadline-note {
+            font-size: 12px;
+            background: #F9A26C;
+            color: #1E3E2D;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+        
+        .intro-section {
+            padding-top: 24px;
+            padding-bottom: 20px;
+            background: #2B5E3F;
+            border-bottom: 1px solid #467A58;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #F9A26C;
+            color: #1F3B2A;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 30px;
+            letter-spacing: 0.5px;
+            margin-bottom: 14px;
+        }
+        
+        .intro-title {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            color: #FFF2DE;
+            letter-spacing: -0.3px;
+        }
+        
+        .intro-title span {
+            color: #F9A26C;
+        }
+        
+        .intro-desc {
+            font-size: 15px;
+            color: #E5D9C6;
+            line-height: 1.48;
+            margin-bottom: 18px;
+        }
+        
+        .highlight-text {
+            background: #1F4533;
+            padding: 12px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #FFE0B5;
+            font-weight: 500;
+            border-left: 3px solid #F9A26C;
+        }
+        
+        .carousel-section {
+            margin: 0 0 20px 0;
+            background: #2B5E3F;
+        }
+        
+        .swiper {
+            width: 100%;
+            height: auto;
+        }
+        
+        .swiper-slide {
+            text-align: center;
+            background: #3A6A4A;
+            padding: 5px;
+        }
+        
+        .slide-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+            background: #2C553B;
+        }
+        
+        .slide-caption {
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.65);
+            color: #F9EEDB;
+            width: 100%;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+            backdrop-filter: blur(4px);
+        }
+        
+        .swiper-pagination-bullet {
+            background: #D9B48B;
+            opacity: 0.8;
+        }
+        
+        .swiper-pagination-bullet-active {
+            background: #F9A26C;
+        }
+        
+        .feature-image-section {
+            padding: 10px 0 20px 0;
+            background: #2B5E3F;
+        }
+        
+        .image-card {
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+            margin-top: 10px;
+        }
+        
+        .image-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .img-credit {
+            font-size: 11px;
+            color: #CBBF9A;
+            text-align: right;
+            margin-top: 8px;
+            padding-right: 6px;
+        }
+        
+        .small-intro-section {
+            padding-top: 12px;
+            padding-bottom: 32px;
+            border-top: 1px solid #467A58;
+            margin-top: 8px;
+        }
+        
+        .section-subtitle {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #FFEFD3;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .section-subtitle:before {
+            content: "📱";
+            font-size: 22px;
+        }
+        
+        .small-desc {
+            font-size: 14px;
+            color: #E0D3BB;
+            line-height: 1.45;
+            margin-bottom: 20px;
+        }
+        
+        .media-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .channel-btn {
+            flex: 1 1 calc(33% - 10px);
+            min-width: 110px;
+            background: #3F6B52;
+            border: 1px solid #6A9C7A;
+            padding: 8px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #FFFFFF;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            backdrop-filter: blur(2px);
+        }
+        
+        .channel-btn i {
+            font-style: normal;
+            font-weight: 500;
+            font-size: 18px;
+        }
+        
+        .channel-btn.telegram:hover {
+            background: #0088cc;
+            border-color: #33aae1;
+        }
+        
+        .channel-btn.whatsapp:hover {
+            background: #25D366;
+            border-color: #5FE08C;
+            color: #1E3E2D;
+        }
+        
+        .channel-btn.facebook:hover {
+            background: #1877F2;
+            border-color: #4c8aff;
+        }
+        
+        .channel-btn.x:hover {
+            background: #000000;
+            border-color: #333333;
+        }
+        
+        .channel-btn.instagram:hover {
+            background: #d62976;
+            border-color: #f56040;
+            background: linear-gradient(135deg, #f09433, #d62976, #962fbf);
+            border: none;
+        }
+        
+        .btn-outline-light {
+            background: #2B5E3F;
+            border: 1px solid #6A9C7A;
+            color: #F9E7D0;
+            border-radius: 40px;
+            padding: 12px;
+            font-weight: 500;
+            text-align: center;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        
+        .btn-outline-light:active {
+            background: #3D7957;
+        }
+        
+        .footer-note {
+            font-size: 10px;
+            text-align: center;
+            padding: 18px 20px 28px;
+            color: #B4CFA5;
+            border-top: 1px solid #467A58;
+            margin-top: 6px;
+        }
+        
+        .sociai img {
+            width: 32px;
+            height: auto;
+        }
+        
+        @media (max-width: 480px) {
+            .channel-btn {
+                font-size: 12px;
+                padding: 10px 6px;
+                min-width: 90px;
+            }
+            .timer-box {
+                font-size: 18px;
+                padding: 4px 10px;
+            }
+            .slide-img {
+                height: 200px;
+            }
+            .image-card img {
+                height: 200px;
+            }
+        }
+        
+        .channel-btn:active {
+            transform: scale(0.97);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="phone-page">
+
+        <div class="countdown-header">
+            <div class="countdown-label">
+                <span>⏳</span> O cronômetro começa: Bônus incríveis!
+            </div>
+            <div class="timer-box" id="countdownTimer">
+                03dia 00:00:00
+            </div>
+            <div class="deadline-note">
+                🚨 Comece nesse horário.
+            </div>
+        </div>
+
+        <div class="intro-section section-padding">
+            <div class="badge">6Gwin Desejamos que você se torne rico.
+
+            </div>
+            <div class="intro-title">
+                6Gwin <span>BEM-VINDO AO</span>
+            </div>
+            <div class="highlight-text">
+                🎉 PRÊMIOS GENEROSOS, RECEBENDO SEM PARAR. O GRANDE PRÊMIO DO JOGO “CORRA E RESGATE” ESTÁ ESPERANDO POR VOCÊ NO 6Gwin.
+            </div>
+        </div>
+
+        <div class="carousel-section">
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <img class="slide-img" src="img/yh001.png" alt="Evento de convite" style="background:#526F42;">
+                        <div class="slide-caption">💰 Evento de convite</div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img class="slide-img" src="img/yh002.png" alt=" Comissão " style="background:#567845; ">
+                        <div class="slide-caption ">✍️Comissão</div>
+                    </div>
+                    <div class="swiper-slide ">
+                        <img class="slide-img " src="img/yh003.png" alt="Evento VIP" style="background:#3B5E2F; ">
+                        <div class="slide-caption ">👑 Evento VIP</div>
+                    </div>
+                    <div class="swiper-slide ">
+                        <img class="slide-img " src="img/yh01.png" alt="Bônus de tarefa" typography " style="background:#5C7D48; ">
+                        <div class="slide-caption ">📐 Bônus de tarefa</div>
+                    </div>
+                </div>
+                <div class="swiper-pagination "></div>
+            </div>
+        </div>
+
+
+        <div class="feature-image-section section-padding ">
+            <span class="jogowin ">🔥DESFRUTE DE ELEVADAS PORCENTAGENS DE VITÓRIA💵</span>
+            
+            <div class="image-card ">
+                <img src="img/game1.png " alt="Para você aproveitar diferentes jogos e ganhar prêmios enormes. " style="background:#617F4A; ">
+            </div>
+            <div class="img-credit ">🌴Grandes prémios esperam por si!</div>
+            <div style="margin-top: 12px; font-size: 13px; color: #E1D5B9; letter-spacing: 0.3px; ">
+                🧡 A 6Gwin traz grandes prêmios para você!
+            </div>
+        </div>
+
+        <div class="small-intro-section section-padding ">
+            <div class="section-subtitle ">SIGA OS CANAIS OFICIAIS DA 6Gwin NAS REDES SOCIAIS.</div>
+            <div class="small-desc ">
+               JUNTE-SE AGORA AOS CANAIS OFICIAIS E RECEBA RECOMPENSAS GENEROSAS DIÁRIAS, SEMANAIS E MENSAIS, ALÉM DE BRINDES GRATUITOS E MUITAS OUTRAS SURPRESAS ESPECIAIS! CLIQUE NOS CANAIS OFICIAIS ABAIXO E INTERAJA CONOSCO PELO Telegram, WhatsApp, Facebook, E  Instagram PARA APROVEITAR UMA EXPERIÊNCIA VIBRANTE COM CLIMA TROPICAL!
+            </div>
+
+
+            <div class="media-buttons ">
+
+                <a class="channel-btn telegram " href="https://t.me/brazil_design_hub " target="_blank " rel="noopener noreferrer ">
+                    <i class="sociai "><img src="img/tg.png " alt=" "></i> Telegram
+                </a>
+
+                <a class="channel-btn whatsapp " href="https://wa.me/5511999999999?text=Olá!%20Quero%20saber%20mais%20sobre%20design%20brasileiro " target="_blank " rel="noopener noreferrer ">
+                    <i class="sociai "><img src="img/wa.png " alt=" "></i> WhatsApp
+                </a> <br>
+
+                <a class="channel-btn facebook " href="https://www.facebook.com/profile.php?id=61589450974452 " target="_blank " rel="noopener noreferrer ">
+                    <i class="sociai "><img src="img/fb.png " alt=" "></i> Facebook
+                </a>
+
+                <a class="channel-btn instagram " href="https://www.instagram.com/brazil.design.lab " target="_blank " rel="noopener noreferrer ">
+                    <i class="sociai "><img src="img/it.png " alt=" "></i> Instagram
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-note ">
+            6Gwin Tropical Faz de Você uma Família Rica
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js "></script>
+    <script>
+        let targetTime = new Date().getTime() + (3 * 24 * 60 * 60 * 1000);
+        const timerElement = document.getElementById('countdownTimer');
+        const extraRemainSpan = document.getElementById('extraRemain');
+        let countdownInterval = null;
+
+        function formatTwoDigits(num) {
+            return num < 10 ? '0' + num : '' + num;
+        }
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetTime - now;
+            if (distance <= 0) {
+                if (timerElement) timerElement.innerHTML = `00天 00:00:00`;
+                if (extraRemainSpan) extraRemainSpan.innerText = '0';
+                if (countdownInterval) {
+                    clearInterval(countdownInterval);
+                    countdownInterval = null;
+                }
+                return;
+            }
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (24 * 60 * 60 * 1000)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (60 * 60 * 1000)) / (1000 * 60));
+            const seconds = Math.floor((distance % (60 * 1000)) / 1000);
+
+            if (timerElement) {
+                timerElement.innerHTML = `${formatTwoDigits(days)}dia ${formatTwoDigits(hours)}:${formatTwoDigits(minutes)}:${formatTwoDigits(seconds)}`;
+            }
+            if (extraRemainSpan) {
+                extraRemainSpan.innerText = days;
+            }
+        }
+
+        updateCountdown();
+        countdownInterval = setInterval(updateCountdown, 1000);
+        window.addEventListener('load', function() {
+            if (!countdownInterval) {
+                countdownInterval = setInterval(updateCountdown, 1000);
+            }
+            updateCountdown();
+        });
+
+        // 初始化轮播图
+        const swiper = new Swiper('.mySwiper', {
+            loop: true,
+            autoplay: {
+                delay: 3800,
+                disableOnInteraction: false
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true
+            },
+            effect: 'slide',
+            speed: 500,
+            grabCursor: true,
+            spaceBetween: 0,
+        });
+
+
+
+        const socialLinks = document.querySelectorAll('.channel-btn');
+        socialLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+
+                console.log(`Redirecionando para... ${link.innerText} 官方频道: ${link.href}`);
+            });
+        });
+
+        console.log('✅ Página atualizada: os canais incluem Telegram, WhatsApp, Facebook e Instagram, com links de redirecionamento. A contagem regressiva está funcionando normalmente.');
+    </script>
+</body>
+
+</html>
